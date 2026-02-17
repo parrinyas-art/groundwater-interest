@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบคำนวณดอกเบี้ยค่าน้ำบาดาล</title>
+
+<style>
+body {
+    font-family: "Tahoma", sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    text-align: center;
+}
+
+.header {
+    background: #0d47a1;
+    color: white;
+    padding: 20px 10px;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 10px;
+}
+
+.logo-container img {
+    height: 90px;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 16px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+input {
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #1e88e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #1565c0;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+.footer {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo-container">
+        <img src="mnre.png" alt="โลโก้กระทรวง">
+        <img src="dgr.png" alt="โลโก้กรม">
+    </div>
+    <div class="title">ระบบคำนวณดอกเบี้ยค่าน้ำบาดาล</div>
+    <div class="subtitle">กรมทรัพยากรน้ำบาดาล</div>
+</div>
+
+<div class="container">
+    <label>เงินต้น (บาท)</label><br>
+    <input type="number" id="principal" placeholder="กรอกเงินต้น">
+
+    <label>จำนวนวันที่ผิดนัด (วัน)</label><br>
+    <input type="number" id="days" placeholder="กรอกจำนวนวัน">
+
+    <br>
+    <button onclick="calculate()">คำนวณ</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<div class="footer">
+    กระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม
+</div>
+
+<script>
+function calculate() {
+
+    let principal = parseFloat(document.getElementById("principal").value);
+    let days = parseFloat(document.getElementById("days").value);
+
+    if (isNaN(principal) || isNaN(days)) {
+        document.getElementById("result").innerHTML = "กรุณากรอกข้อมูลให้ครบ";
+        return;
+    }
+
+    let interest = (principal * 0.05 * days) / 365;
+    let total = principal + interest;
+
+    document.getElementById("result").innerHTML =
+        "ดอกเบี้ย = " +
+        interest.toLocaleString("th-TH", {minimumFractionDigits: 2, maximumFractionDigits: 2})
+        + " บาท<br>ยอดรวมต้องชำระ = " +
+        total.toLocaleString("th-TH", {minimumFractionDigits: 2, maximumFractionDigits: 2})
+        + " บาท";
+}
+</script>
+
+</body>
+</html>
